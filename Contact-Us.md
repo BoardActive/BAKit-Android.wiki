@@ -1,5 +1,6 @@
 ## Download Example App Source Code
-There is an example app provided [here](https://github.com/BoardActive/BAAdDrop-Android) for Android.
+[Download BAKit and Example App](https://github.com/BoardActive/BAKit-Android)
+[Download BAAdDrop Demo App](https://github.com/BoardActive/BAAdDrop-Android)
 
 ## Ask for Help
 
