@@ -22,19 +22,18 @@ buildscript {
         jcenter()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:3.1.4'
+        classpath 'com.android.tools.build:gradle:4.0.0'
         //Add the following to your Top-Level build.gradle
         classpath 'com.google.gms:google-services:4.0.0'        
     }
 }
 // Add JitPack repository to top level build.gradle
-	allprojects {
-		repositories {
-			...
-			maven { url 'https://jitpack.io' }
-			
-		}
+allprojects {
+	repositories {
+		...
+		maven { url 'https://jitpack.io' }		
 	}
+}
 ```
 
 Include the following to your App-level build.gradle
@@ -44,7 +43,7 @@ Include the following to your App-level build.gradle
 dependencies {
     ...
     // This line imports the BAKit-Android to your project.
-    implementation 'com.github.BoardActive:BAKit-Android:1.0.3'
+    implementation 'com.github.BoardActive:BAKit-Android:2.0.3'
     ...
 }
 ```
