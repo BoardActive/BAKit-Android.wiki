@@ -1,4 +1,7 @@
 # Sample Project
+```
+git clone https://github.com/BoardActive/BAKit-Android.git
+```
 BAKit comes with a working sample app. It incorporates everything you need to set up a project which incorporates the BAKit. 
 
 # Get Started
