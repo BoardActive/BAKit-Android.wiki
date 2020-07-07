@@ -8,4 +8,3 @@
   * [Default Attributes](https://github.com/BoardActive/BAKit-Android/wiki/Advanced:-Default-Attributes)
   * [User Stock Attributes](https://github.com/BoardActive/BAKit-Android/wiki/Advanced:-User-Stock-Attributes)
   * [User Custom Attributes](https://github.com/BoardActive/BAKit-Android/wiki/Advanced:-User-Custom-Attributes)
-* [Contact Us](https://github.com/BoardActive/BAKit-Android/wiki/Contact-Us)
