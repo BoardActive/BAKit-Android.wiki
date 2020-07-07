@@ -1,4 +1,4 @@
-## Installing the BAKit SDK
+## Installing BAKit
 BoardActive for Android supports APK 15 and greater. 
 
 To get the most our of the BAKit SDK your app will need to allow location permissions. 
