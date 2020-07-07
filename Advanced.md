@@ -1,4 +1,4 @@
-## BAKit Advanced Features
+## Advanced
 BAKit includes advanced features that provide advanced analytics:
 * Default Attributes
 * User Stock Attributes
