@@ -1,8 +1,5 @@
-## Download Example App Source Code
-[Download BAKit and Example App](https://github.com/BoardActive/BAKit-Android)
-[Download BAAdDrop Demo App](https://github.com/BoardActive/BAAdDrop-Android)
-
-## Ask for Help
+* [Download BAKit and Example App](https://github.com/BoardActive/BAKit-Android)
+* [Download BAAdDrop Demo App](https://github.com/BoardActive/BAAdDrop-Android)
 
 Our team wants to help. Please contact us 
 
