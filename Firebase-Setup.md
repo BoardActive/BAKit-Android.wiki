@@ -8,9 +8,9 @@ If you app does not already support Firebase messaging you can follow these inst
 dependencies {
     ...
     // This line imports the Firebase Support to your project.
-    implementation 'com.google.firebase:firebase-core:16.0.8'
-    implementation 'com.google.firebase:firebase-iid:17.1.2'
-    implementation 'com.google.firebase:firebase-messaging:17.6.0'
+    implementation 'com.google.firebase:firebase-core:17.4.3'
+    implementation 'com.google.firebase:firebase-iid:20.2.1'
+    implementation 'com.google.firebase:firebase-messaging:20.2.1'
     implementation 'android.arch.work:work-runtime:1.0.1'
     ...
 }
