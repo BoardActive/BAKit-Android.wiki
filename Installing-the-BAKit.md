@@ -23,6 +23,7 @@ buildscript {
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:4.0.0'
+
         //Add the following to your Top-Level build.gradle
         classpath 'com.google.gms:google-services:4.0.0'        
     }
