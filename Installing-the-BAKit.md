@@ -48,12 +48,3 @@ dependencies {
     ...
 }
 ```
-
-Include the following to your gradle.properties
-
-```java
-...
-android.enableJetifier=true
-android.useAndroidX=true
-org.gradle.jvmargs=-Xmx1536m
-```
