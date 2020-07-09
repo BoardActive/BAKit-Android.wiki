@@ -596,7 +596,7 @@ public class MessageModel {
 
 ```xml
     <service
-        android:name=".MyFirebaseMessagingService"
+        android:name=".FCMService"
         android:exported="false">
         <intent-filter>
             <action android:name="com.google.firebase.MESSAGING_EVENT" />
