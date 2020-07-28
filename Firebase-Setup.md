@@ -1,7 +1,11 @@
 ## Add Firebase Messaging to your app
 
+### google-services.json Required
+You will need to download google-services.json file and put it into the root directory of your Android project. 
+
+
 ### Add Gradle Dependencies
-If you app does not already support Firebase messaging you can follow these instructions to add to your app.
+If your app does not already support Firebase messaging you can follow these instructions to add to your app.
 
 ```javascript
 ...
