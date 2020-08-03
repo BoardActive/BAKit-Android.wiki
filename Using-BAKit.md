@@ -32,6 +32,9 @@ public class MainActivity extends AppCompatActivity {
         // Add the version of your App
         mBoardActive.setAppVersion("1.0.0");
 
+        // Set Background or Foreground 
+        mBoardActive.setIsForeground(false);
+
         // Get Firebase Token
         FirebaseInstanceId.getInstance().getInstanceId()
                 .addOnCompleteListener(new OnCompleteListener<InstanceIdResult>() {
