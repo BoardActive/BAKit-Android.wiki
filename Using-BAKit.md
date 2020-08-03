@@ -35,6 +35,9 @@ public class MainActivity extends AppCompatActivity {
         // Set Background or Foreground 
         mBoardActive.setIsForeground(false);
 
+        // Check for Location permissions
+        mBoardActive.checkLocationPermissions();
+
         // Get Firebase Token
         FirebaseInstanceId.getInstance().getInstanceId()
                 .addOnCompleteListener(new OnCompleteListener<InstanceIdResult>() {
@@ -51,9 +54,6 @@ public class MainActivity extends AppCompatActivity {
 
                         // Add Firebase Token to BoardActive
                         mBoardActive.setAppToken(fcmToken);
-
-                        // Check for Location permissions
-                        mBoardActive.checkLocationPermissions();
 
                         // Initialize BoardActive
                         mBoardActive.initialize();
