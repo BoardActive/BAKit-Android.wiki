@@ -16,13 +16,6 @@ dependencies {
     implementation 'com.google.firebase:firebase-iid:20.2.1'
     implementation 'com.google.firebase:firebase-messaging:20.2.1'
     implementation 'android.arch.work:work-runtime:1.0.1'
-    implementation 'com.google.code.gson:gson:2.8.5'
-
-    implementation 'com.github.bumptech.glide:glide:3.7.0'
-    implementation('com.google.android.libraries.places:places:1.0.0') {
-        exclude module: 'glide'
-    }
-
     ...
 }
 // Include Google Play Services
