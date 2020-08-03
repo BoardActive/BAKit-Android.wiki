@@ -217,18 +217,18 @@ public class FCMService extends FirebaseMessagingService {
 #### Schedule Worker Class
 
 ```java
-public class MyWorker extends Worker {
+public class FCMWorker extends Worker {
 
-    private static final String TAG = "MyWorker";
+    public static final String TAG = FCMWorker.class.getName();
 
-    public MyWorker(@NonNull Context appContext, @NonNull WorkerParameters workerParams) {
+    public FCMWorker(@NonNull Context appContext, @NonNull WorkerParameters workerParams) {
         super(appContext, workerParams);
     }
 
     @NonNull
     @Override
     public Result doWork() {
-        Log.d(TAG, "Performing long running task in scheduled job");
+        Log.d(TAG, "[BAAdDrop] Performing long running task in scheduled job");
         // TODO(developer): add long running task here.
         return Result.success();
     }
