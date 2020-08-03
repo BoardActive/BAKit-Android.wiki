@@ -16,6 +16,7 @@ dependencies {
     implementation 'com.google.firebase:firebase-iid:20.2.1'
     implementation 'com.google.firebase:firebase-messaging:20.2.1'
     implementation 'android.arch.work:work-runtime:1.0.1'
+    implementation 'com.google.code.gson:gson:2.8.5'
     ...
 }
 // Include Google Play Services
