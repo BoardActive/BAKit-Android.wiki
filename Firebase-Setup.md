@@ -78,7 +78,7 @@ public class NotificationBuilder extends AsyncTask<String, Void, Bitmap> {
     protected void onPostExecute(Bitmap result) {
         super.onPostExecute(result);
 
-        String channelId = mContext.getString(R.string.default_notification_channel_id);
+        String channelId = "BAKit";
         Uri defaultSoundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
         NotificationCompat.Builder notificationBuilder;
         switch(mType) {
