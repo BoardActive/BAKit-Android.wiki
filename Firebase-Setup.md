@@ -281,7 +281,7 @@ public class FCMService extends FirebaseMessagingService {
      */
     private void scheduleJob() {
         // [START dispatch_job]
-        OneTimeWorkRequest work = new OneTimeWorkRequest.Builder(MyWorker.class)
+        OneTimeWorkRequest work = new OneTimeWorkRequest.Builder(FCMWorker.class)
                 .build();
         WorkManager.getInstance().beginWith(work).enqueue();
         // [END dispatch_job]
@@ -310,34 +310,35 @@ public class FCMService extends FirebaseMessagingService {
      * Create and show a simple notification containing the received FCM message.
      * Set notification's tap action.
      *
-     * @param remoteNotification FCM notification.
+     * @param remoteMessage FCM notification.
      */
-    private void sendNotification(final RemoteMessage remoteNotification) {
+    private void sendNotification(final RemoteMessage remoteMessage) {
         Long currentDateandTime = System.currentTimeMillis();
         MessageModel obj = new MessageModel();
 
         int id = 1;
         obj.setId(id);
-        obj.setMessageId(remoteNotification.getData().get("messageId"));
-        obj.setNotificationId(remoteNotification.getMessageId());
-        obj.setTitle(remoteNotification.getData().get("title"));
-        obj.setBody(remoteNotification.getData().get("body"));
-        obj.setImageUrl(remoteNotification.getData().get("imageUrl"));
-        obj.setLatitude(remoteNotification.getData().get("latitude"));
-        obj.setLongitude(remoteNotification.getData().get("longitude"));
-        obj.setMessageData(remoteNotification.getData().get("messageData"));
-        obj.setIsTestMessage(remoteNotification.getData().get("isTestMessage"));
+        obj.setBaMessageId(remoteMessage.getData().get("baMessageId"));
+        obj.setBaNotificationId(remoteMessage.getData().get("baNotificationId"));
+        obj.setFirebaseNotificationId(remoteMessage.getMessageId());
+        obj.setTitle(remoteMessage.getData().get("title"));
+        obj.setBody(remoteMessage.getData().get("body"));
+        obj.setImageUrl(remoteMessage.getData().get("imageUrl"));
+        obj.setLatitude(remoteMessage.getData().get("latitude"));
+        obj.setLongitude(remoteMessage.getData().get("longitude"));
+        obj.setMessageData(remoteMessage.getData().get("messageData"));
+        obj.setIsTestMessage(remoteMessage.getData().get("isTestMessage"));
         obj.setDateCreated(currentDateandTime);
         obj.setDateLastUpdated(currentDateandTime);
-        obj.setIsRead(false);
 
         BoardActive mBoardActive = new BoardActive(getApplicationContext());
+
         mBoardActive.postEvent(new BoardActive.PostEventCallback() {
             @Override
             public void onResponse(Object value) {
-                Log.d(TAG, "Received Event: " + value.toString());
+                Log.d(TAG, "[BAKitApp] Received Event: " + value.toString());
             }
-        }, "received", obj.getMessageId(), obj.getNotificationId());
+        }, "received", obj.getBaMessageId(), obj.getBaNotificationId(), obj.getFirebaseNotificationId());
 
         Intent intent = new Intent(this, MainActivity.class);
         intent.putExtra(EXTRA_MESSADE_ID, id);
@@ -356,7 +357,7 @@ public class FCMService extends FirebaseMessagingService {
         PendingIntent pendingIntent = stackBuilder.getPendingIntent(id, PendingIntent.FLAG_UPDATE_CURRENT);
 
 
-        int notificationType = Tools.getSharedPrecerenceInt(this, NotificationBuilder.NOTIFICATION_KEY);
+        int notificationType = 0;
         new NotificationBuilder(this,pendingIntent, obj, notificationType).execute();
 
     }
