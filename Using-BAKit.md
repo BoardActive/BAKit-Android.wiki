@@ -38,14 +38,19 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void onComplete(@NonNull Task<InstanceIdResult> task) {
                         if (!task.isSuccessful()) {
-                            Log.w(TAG, "getInstanceId failed", task.getException());
+                            Log.d(TAG, "[BAKitApp] getInstanceId failed", task.getException());
                             return;
                         }
 
                         String fcmToken = task.getResult().getToken();
 
+                        Log.d(TAG, "[BAKit] fcmToken: " + fcmToken);
+
                         // Add Firebase Token to BoardActive
                         mBoardActive.setAppToken(fcmToken);
+
+                        // Check for Location permissions
+                        mBoardActive.checkLocationPermissions();
 
                         // Initialize BoardActive
                         mBoardActive.initialize();
@@ -54,8 +59,14 @@ public class MainActivity extends AppCompatActivity {
                         mBoardActive.registerDevice(new BoardActive.PostRegisterCallback() {
                             @Override
                             public void onResponse(Object value) {
-                                Log.d("[BAkit]", value.toString());
-                                onResume();
+                            Log.d(TAG, value.toString());
+                            Gson gson = new GsonBuilder().setPrettyPrinting().create();
+                            Me me = gson.fromJson(value.toString(), Me.class);
+
+                            JsonParser parser = new JsonParser();
+                            JsonElement je = parser.parse(value.toString());
+                            httpReponse.setText(gson.toJson(je));
+                                Log.d(TAG, gson.toJson(je));
                             }
                         });
                     }
