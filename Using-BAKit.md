@@ -60,15 +60,6 @@ public class MainActivity extends AppCompatActivity {
                             @Override
                             public void onResponse(Object value) {
                             Log.d(TAG, value.toString());
-                            Gson gson = new GsonBuilder().setPrettyPrinting().create();
-                            Me me = gson.fromJson(value.toString(), Me.class);
-
-                            JsonParser parser = new JsonParser();
-                            JsonElement je = parser.parse(value.toString());
-                            httpReponse.setText(gson.toJson(je));
-                                Log.d(TAG, gson.toJson(je));
-                            }
-                        });
                     }
                 });
     }
