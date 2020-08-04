@@ -46,6 +46,7 @@ android {
     compileSdkVersion 29
 
     defaultConfig {
+	...
         //If using Jetpack include the following:
         multiDexEnabled true //added this line
     }
