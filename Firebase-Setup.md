@@ -3,6 +3,19 @@
 ### google-services.json Required
 You will need to download google-services.json file and put it into the root directory of your Android project. 
 
+```
+    public class MyApp extends Application {
+
+        @Override
+        public void onCreate() {
+            super.onCreate();
+            /**
+             * This will start Firebase
+            */
+            FirebaseApp.initializeApp(this);
+        }
+    }
+```
 
 ### Add Gradle Dependencies
 If your app does not already support Firebase messaging you can follow these instructions to add to your app.
