@@ -41,10 +41,32 @@ Include the following to your App-level build.gradle
 
 ```java
 ...
+
+android {
+    compileSdkVersion 29
+
+    defaultConfig {
+        //If using Jetpack include the following:
+        multiDexEnabled true //added this line
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
 dependencies {
     ...
     // This line imports the BAKit-Android to your project.
     implementation 'com.github.BoardActive:BAKit-Android:2.1.5'
+
+    //If using Jetpack include the following:
+    implementation 'androidx.multidex:multidex:2.0.1'
+    implementation 'com.google.guava:guava:27.0.1-android'
+
     ...
 }
 ```
