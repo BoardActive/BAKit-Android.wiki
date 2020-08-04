@@ -1,9 +1,19 @@
 ## Add Firebase Messaging to your app
 
-### google-services.json Required
-You will need to download google-services.json file and put it into the root directory of your Android project. 
+### Add Application class
+You will need to add the following class and add android:name=".MyApp" to AndroidManifest.xml
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.app">
 
+    <application
+    ...
+        android:name=".MyApp" //Add this to the application values
+    ...
+        >
 ```
+```java
     public class MyApp extends Application {
 
         @Override
@@ -20,7 +30,7 @@ You will need to download google-services.json file and put it into the root dir
 ### Add Gradle Dependencies
 If your app does not already support Firebase messaging you can follow these instructions to add to your app.
 
-```javascript
+```java
 ...
 dependencies {
     ...
@@ -36,10 +46,10 @@ apply plugin: 'com.google.gms.google-services'
 ```
 
 ### Add the Firebase Messaging Service and Worker Classes
-If you app does not already support Firebase messaging you can follow these instructions to add to your app.
+If your app does not already support Firebase messaging you can follow these instructions to add to your app.
 
 #### Messaging Service Class
-```javascript
+```java
 /**
  * NOTE: There can only be one service in each app that receives FCM messages. If multiple
  * are declared in the Manifest then the first one will be chosen.
